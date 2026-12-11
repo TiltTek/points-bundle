@@ -1,8 +1,25 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `tilttek/points-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.3.0-alpha - 2026-12-11
+
+### Added
+
+- `DbalLedger::held()`, the points an account holds, read from the balances of the holds its `Held` movements funded.
+  The checkpoints of `tilttek_points_lots` keep what each open hold took from the lots; a checkpoint kept before has
+  none.
+
+### Changed
+
+- Requires `tilttek/points` 0.3.0-alpha, released beside this version, for its holds; earlier versions are no longer
+  accepted.
+- The alias of the `main` branch is `0.3.x-dev`, the minor version these changes open, so that the packages that require
+  0.3 install beside the main branch.
 
 ## 0.2.1-alpha - 2026-11-24
 
@@ -38,10 +55,11 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
   lock row per paying account and currency that counts its payments — and `PointsSchemaListener`, which adds them to
   the schema the ORM generates for the ledger's connection.
 - `DbalLedger`: a movement written once by key, the insertion that writes nothing on a duplicate per platform
-  (`ON CONFLICT DO NOTHING`, `INSERT IGNORE`, `INSERT OR IGNORE`), a payment that updates its account's lock row to
-  hold its lock before it reads anything, at READ COMMITTED on MySQL and MariaDB and with locking reads inside a
-  transaction the application opened, so that it checks the balance the last payment left, balances, nets and statements in SQL, the derived movements forgotten
-  before a rebuild, the erasure of a member in one transaction, dates in UTC, and unreadable rows refused.
+  (`ON CONFLICT DO NOTHING`, `INSERT IGNORE`, `INSERT OR IGNORE`), a payment that updates its account's lock row to hold
+  its lock before it reads anything, at READ COMMITTED on MySQL and MariaDB and with locking reads inside a transaction
+  the application opened, so that it checks the balance the last payment left, balances, nets and statements in SQL, the
+  derived movements forgotten before a rebuild, the erasure of a member in one transaction, dates in UTC, and unreadable
+  rows refused.
 - `TilttekPointsBundle` and its configuration `tilttek_points`: the store (`doctrine` or `memory`), the DBAL connection,
   the currencies with their lifetimes, the default currency, the timezone of the caps, the earning rules, the
   projection's name, the batch size and the kind of a member for the privacy module; the currencies and the rules are
