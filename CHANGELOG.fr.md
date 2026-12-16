@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=3b155fb45473daf1d58c51aed03f60166a73f563b85586549dc69993e58e6100 -->
+<!-- phil-dev source-sha256=26dd8ad4b244614a2587b41f51f5e3d168a4bd997ceda74e9011bb722f72ea89 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,16 @@
 Tous les changements notables de `tilttek/points-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.1-alpha - 2026-12-16
+
+### Modifié
+
+- Exige `tilttek/points` 0.4, la version mineure publiée le 2026-12-15, et aucune plus ancienne.
+
+### Sécurité
+
+- Exige `tilttek/points` 0.4.1-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus acceptées.
 
 ## 0.3.0-alpha - 2026-12-11
 
